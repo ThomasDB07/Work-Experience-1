@@ -14,7 +14,12 @@
   <header class="site-header site-header--home">
     <div class="container">
       <a class="logo" href="index.html"><span class="logo-mark"></span>Calico Media</a>
-      <nav aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="main-nav" aria-label="Main">
         <ul class="nav-links">
           <li><a href="#playbook">Growth playbook</a></li>
           <li><a href="features.html">Features</a></li>
@@ -186,5 +191,6 @@
       </div>
     </div>
   </footer>
+  <script src="js/nav.js"></script>
 </body>
 </html>

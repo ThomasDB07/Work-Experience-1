@@ -237,6 +237,10 @@ img {
   padding: 10px 20px;
 }
 
+.nav-toggle {
+  display: none;
+}
+
 /* Home hero */
 
 .hero {
@@ -252,7 +256,11 @@ img {
 }
 
 .hero-text {
-  flex: 1;
+  flex: 1 1 496px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 4vw, 52px);
 }
 
 .hero-text .lead {
@@ -267,8 +275,7 @@ img {
 }
 
 .hero-media {
-  width: 600px;
-  flex-shrink: 0;
+  flex: 0 2 600px;
 }
 
 .hero-image {
@@ -415,7 +422,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 28px;
 }
 
@@ -755,6 +762,16 @@ img {
   padding-top: 24px;
 }
 
+@media (min-width: 769px) and (max-width: 980px) {
+  /* Nav links move below the logo instead of overlapping */
+  .site-header--home .container {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -789,6 +806,78 @@ img {
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* Hamburger menu */
+  .site-header--home {
+    position: relative;
+  }
+
+  .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+  }
+
+  .site-header--home nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: var(--ink);
+    padding: 8px 24px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .site-header--home.nav-open nav {
+    display: block;
+  }
+
+  .site-header--home .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-header--home .nav-links a {
+    padding: 12px 0;
+  }
+
+  .site-header--home .nav-links .btn {
+    margin: 12px 0 0;
+    padding: 12px 20px;
+    text-align: center;
+  }
+
+  /* Hero: image on top, text below */
+  .hero-inner {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .hero-text {
+    flex: none;
+  }
+
+  .hero-media {
+    flex: none;
+    width: 100%;
   }
 }
 
